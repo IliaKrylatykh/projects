@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio — links to projects" />
+  <title>Portfolio</title>
+  <script>
+    (function () {
+      try {
+        var k = "portfolio-theme-mode"
+        var t = localStorage.getItem(k)
+        if (t !== "light" && t !== "dark" && t !== "custom") t = "dark"
+        document.documentElement.setAttribute("data-theme", t)
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark")
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="theme-shell" id="theme-shell">
+    <button type="button" class="theme-shell__trigger" id="theme-menu-trigger" aria-expanded="false"
+      aria-haspopup="true" aria-controls="theme-menu-panel">
+      <span class="theme-shell__trigger-text" id="theme-trigger-text">Dark</span>
+      <span class="theme-shell__chevron" aria-hidden="true"></span>
+    </button>
+    <div class="theme-shell__panel" id="theme-menu-panel" role="group" aria-label="Theme options" hidden>
+      <p class="theme-shell__heading">Appearance</p>
+      <div class="theme-shell__options" role="radiogroup" aria-label="Theme preset">
+        <button type="button" class="theme-shell__item" data-theme-mode="dark" role="radio" aria-checked="true">
+          Dark
+        </button>
+        <button type="button" class="theme-shell__item" data-theme-mode="light" role="radio" aria-checked="false">
+          Light
+        </button>
+        <button type="button" class="theme-shell__item" data-theme-mode="custom" role="radio" aria-checked="false">
+          Custom
+        </button>
+      </div>
+      <div class="theme-shell__custom" id="theme-custom-panel">
+        <p class="theme-shell__subheading">Custom palette</p>
+        <div class="theme-shell__palette" id="theme-palette-root" aria-label="Design token colors"></div>
+        <button type="button" class="theme-shell__reset" id="theme-palette-reset">
+          Reset to dark defaults
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <p class="eyebrow">Ilia Krylatykh</p>
+    <h1 class="title">Projects</h1>
+  </header>
+
+  <main>
+    <ul id="projects" class="project-list"></ul>
+  </main>
+
+  <footer class="footer">
+
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+  <script src="theme.js"></script>
+</body>
+
+</html>
