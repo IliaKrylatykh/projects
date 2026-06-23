@@ -42,18 +42,19 @@
     var actions = document.createElement("div");
     actions.className = "project-card__actions";
 
-    var repoBtn = document.createElement("a");
-    repoBtn.className = "btn btn--primary";
-    repoBtn.href = p.repoUrl || "#";
-    repoBtn.target = "_blank";
-    repoBtn.rel = "noopener noreferrer";
-    repoBtn.textContent = "GitHub";
-
-    actions.appendChild(repoBtn);
+    if (p.repoUrl) {
+      var repoBtn = document.createElement("a");
+      repoBtn.className = "btn btn--primary";
+      repoBtn.href = p.repoUrl;
+      repoBtn.target = "_blank";
+      repoBtn.rel = "noopener noreferrer";
+      repoBtn.textContent = "GitHub";
+      actions.appendChild(repoBtn);
+    }
 
     if (p.demoUrl) {
       var demoBtn = document.createElement("a");
-      demoBtn.className = "btn";
+      demoBtn.className = p.repoUrl ? "btn" : "btn btn--primary";
       demoBtn.href = p.demoUrl;
       demoBtn.target = "_blank";
       demoBtn.rel = "noopener noreferrer";

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rectango">
+  <rect width="64" height="64" rx="14" fill="#11151d" />
+  <rect x="10" y="10" width="20" height="20" rx="4" fill="#35bdb2" />
+  <rect x="34" y="10" width="20" height="10" rx="3" fill="#f5a623" />
+  <rect x="10" y="34" width="10" height="20" rx="3" fill="#f05468" />
+  <rect x="24" y="34" width="30" height="20" rx="4" fill="#5b8def" />
+</svg>

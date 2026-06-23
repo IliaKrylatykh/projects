@@ -28,6 +28,13 @@ jobs:
           mkdir -p dist/assets
           cp index.html styles.css projects.js app.js theme.js dist/
           cp -r assets/. dist/assets/ 2>/dev/null || true
+          if [ -d games/dist ]; then
+            mkdir -p dist/games
+            cp -r games/dist dist/games/dist
+          elif [ -d games/rectango ]; then
+            mkdir -p dist/games
+            cp -r games/rectango dist/games/dist
+          fi
           if [ -f .nojekyll ]; then cp .nojekyll dist/; fi
 
       - uses: actions/configure-pages@v5
